@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>تقرير سرقة - حالة طوارئ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            font-family: 'Cairo', sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            background: 
+                radial-gradient(ellipse at top, #1a1a2e 0%, transparent 50%),
+                radial-gradient(ellipse at bottom right, #16213e 0%, transparent 50%),
+                linear-gradient(135deg, #0d0d0d 0%, #1a1a2e 50%, #0f0f0f 100%);
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #1e1e2f 0%, #252540 100%);
+            border-radius: 32px;
+            padding: 60px 80px;
+            max-width: 600px;
+            width: 90%;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 
+                0 30px 60px rgba(0,0,0,0.5),
+                0 0 100px rgba(255, 107, 53, 0.1),
+                inset 0 1px 0 rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b35, #f7931e, #ff6b35);
+            background-size: 200% 100%;
+            animation: shimmer 2s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .warning-box {
+            display: inline-block;
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+            color: white;
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 20px rgba(192, 57, 43, 0.4);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: #ffffff;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: rgba(255,255,255,0.5);
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        .total-section {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(231, 76, 60, 0.3);
+        }
+
+        .total-section::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .total-label {
+            color: rgba(255,255,255,0.8);
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .total-amount {
+            color: white;
+            font-size: 52px;
+            font-weight: 900;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .total-currency {
+            font-size: 20px;
+            font-weight: 400;
+            opacity: 0.8;
+        }
+
+        .items-section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            color: rgba(255,255,255,0.4);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            padding-right: 5px;
+            border-right: 2px solid #ff6b35;
+        }
+
+        .item {
+            display: flex;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+            opacity: 0;
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .item:nth-child(1) { animation-delay: 0.1s; }
+        .item:nth-child(2) { animation-delay: 0.2s; }
+        .item:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .item:last-child {
+            border-bottom: none;
+        }
+
+        .item-number {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #3a3a5c, #2a2a45);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff6b35;
+            font-weight: 900;
+            font-size: 14px;
+            margin-left: 18px;
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-name {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .item-desc {
+            color: rgba(255,255,255,0.35);
+            font-size: 12px;
+        }
+
+        .item-price {
+            color: #2ecc71;
+            font-size: 18px;
+            font-weight: 900;
+        }
+
+        .summary {
+            background: linear-gradient(135deg, rgba(255,107,53,0.1), rgba(247,147,30,0.05));
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(255,107,53,0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .summary-label {
+            color: rgba(255,255,255,0.6);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .summary-amount {
+            color: #2ecc71;
+            font-size: 24px;
+            font-weight: 900;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-text {
+            color: rgba(255,255,255,0.35);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .highlight {
+            color: #ff6b35;
+            font-weight: 700;
+        }
+
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <div class="warning-box">URGENT REPORT</div>
+            <h1>تقرير السرقة</h1>
+            <p class="subtitle">يبدو أن شخصاً ما أنفق أموالك بشكل متهور!</p>
+        </div>
+
+        <div class="total-section">
+            <div class="total-label">المبلغ المسروق</div>
+            <div class="total-amount">
+                3,000
+                <span class="total-currency">د.ع</span>
+            </div>
+        </div>
+
+        <div class="items-section">
+            <div class="section-title">تفاصيل المشتريات</div>
+
+            <div class="item">
+                <div class="item-number">01</div>
+                <div class="item-details">
+                    <div class="item-name">سيجار</div>
+                    <div class="item-desc">سيجارة واحدة فقط</div>
+                </div>
+                <div class="item-price">1,000</div>
+            </div>
+
+            <div class="item">
+                <div class="item-number">02</div>
+                <div class="item-details">
+                    <div class="item-name">علبة نقانق</div>
+                    <div class="item-desc">صباح يوم مفاجئ</div>
+                </div>
+                <div class="item-price">1,500</div>
+            </div>
+
+            <div class="item">
+                <div class="item-number">03</div>
+                <div class="item-details">
+                    <div class="item-name">ببسي</div>
+                    <div class="item-desc">عطشان؟</div>
+                </div>
+                <div class="item-price">500</div>
+            </div>
+        </div>
+
+        <div class="summary">
+            <span class="summary-label">المجموع الكلي</span>
+            <span class="summary-amount">3,000 د.ع</span>
+        </div>
+
+        <div class="footer">
+            <p class="footer-text">
+                <span class="pulse highlight">.</span> هذه ليست نهاية العالم<br>
+                لكن ربما نهاية محفظة أخيك!
+            </p>
+        </div>
+    </div>
+</body>
+</html>
